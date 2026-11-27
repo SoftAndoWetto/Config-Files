@@ -43,7 +43,7 @@ windows:
             cd ~/TYPEOFTEST/{NAME}/SMB/Snaffler/anonymous &&
             mkdir -p run_logs && {
               snaffler --rule-dir ~/TYPEOFTEST/{NAME}/Snaffler-Rules/rules
-                --username '' --password '' --domain {DOMAIN} --dc-host {DC_IP}
+                --username '' --password '' --domain {DOMAIN} --dc-host {DC_IP} --skip-binary
                 2>&1 | tee run_logs/output.log;
               echo $? > run_logs/exit.txt;
             };
@@ -58,7 +58,7 @@ windows:
             cd ~/TYPEOFTEST/{NAME}/SMB/Snaffler/pentest &&
             mkdir -p run_logs && {
               snaffler --rule-dir ~/TYPEOFTEST/{NAME}/Snaffler-Rules/rules
-                --username '{DOMAIN_USERNAME}' --password '{PASSWORD}' --domain {DOMAIN} --dc-host {DC_IP}
+                --username '{DOMAIN_USERNAME}' --password '{PASSWORD}' --domain {DOMAIN} --dc-host {DC_IP} --skip-binary
                 2>&1 | tee run_logs/output.log;
               echo $? > run_logs/exit.txt;
             };
@@ -73,7 +73,7 @@ windows:
             cd ~/TYPEOFTEST/{NAME}/FTP/Snaffler/anonymous &&
             mkdir -p run_logs && {
               snaffler --rule-dir ~/TYPEOFTEST/{NAME}/Snaffler-Rules/rules
-                --username '' --password '' --domain {DOMAIN} --dc-host {DC_IP}
+                --username '' --password '' --domain {DOMAIN} --dc-host {DC_IP} --skip-binary
                 --ftp-file ~/TYPEOFTEST/{NAME}/livehosts.txt
                 2>&1 | tee run_logs/output.log;
               echo $? > run_logs/exit.txt;
@@ -89,7 +89,7 @@ windows:
             cd ~/TYPEOFTEST/{NAME}/FTP/Snaffler/pentest &&
             mkdir -p run_logs && {
               snaffler --rule-dir ~/TYPEOFTEST/{NAME}/Snaffler-Rules/rules
-                --username '{DOMAIN_USERNAME}' --password '{PASSWORD}' --domain {DOMAIN} --dc-host {DC_IP}
+                --username '{DOMAIN_USERNAME}' --password '{PASSWORD}' --domain {DOMAIN} --dc-host {DC_IP} --skip-binary
                 --ftp-file ~/TYPEOFTEST/{NAME}/livehosts.txt
                 2>&1 | tee run_logs/output.log;
               echo $? > run_logs/exit.txt;
